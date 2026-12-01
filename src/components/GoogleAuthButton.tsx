@@ -1,7 +1,7 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import { GoogleAuthProvider, getRedirectResult, signInWithRedirect, User } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '@/components/AuthProvider';
 import { Alert } from '@/components/ui';
@@ -14,17 +14,39 @@ export function GoogleAuthButton() {
   const { reloadProfile } = useAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const redirectHandled = useRef(false);
+
+  const completeSignIn = async (user: User) => {
+    await api('/api/profile', { method: 'POST' });
+    await reloadProfile();
+    const token = await user.getIdTokenResult(true);
+    const next = new URLSearchParams(window.location.search).get('next');
+    router.replace(token.claims.admin === true ? '/admin' : next && next.startsWith('/') && !next.startsWith('//') ? next : '/perfil');
+  };
+
+  useEffect(() => {
+    if (redirectHandled.current) return;
+    redirectHandled.current = true;
+    getRedirectResult(auth).then(async (result) => {
+      if (!result) return;
+      setBusy(true);
+      try {
+        await completeSignIn(result.user);
+      } catch (err: any) {
+        setError(authError(err.code));
+        setBusy(false);
+      }
+    }).catch((err: any) => {
+      setError(authError(err.code));
+      setBusy(false);
+    });
+  }, []);
 
   const signIn = async () => {
     setError('');
     setBusy(true);
     try {
-      const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
-      await api('/api/profile', { method: 'POST' });
-      await reloadProfile();
-      const token = await user.getIdTokenResult(true);
-      const next = new URLSearchParams(window.location.search).get('next');
-      router.push(token.claims.admin === true ? '/admin' : next && next.startsWith('/') && !next.startsWith('//') ? next : '/perfil');
+      await signInWithRedirect(auth, new GoogleAuthProvider());
     } catch (err: any) {
       setError(authError(err.code));
       setBusy(false);
