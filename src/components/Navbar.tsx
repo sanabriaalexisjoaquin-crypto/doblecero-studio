@@ -25,13 +25,13 @@ export function Navbar() {
     </>
   );
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[.08] bg-[#080914]/80 backdrop-blur-2xl">
+    <header className="sticky top-0 z-40 border-b border-white/[.08] bg-[#111110]/90 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3.5 sm:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
           <span className="brand-mark">00</span>
           <span className="leading-tight">
             <span className="block font-display text-[13px] font-black tracking-[.17em] text-ice">DOBLECERO</span>
-            <span className="mt-1 block text-[8px] font-semibold uppercase tracking-[.24em] text-silver/50">Sound studio · BA</span>
+            <span className="mt-1 block text-[8px] font-semibold uppercase tracking-[.24em] text-silver/50">Estudio de grabación · BA</span>
           </span>
         </Link>
         <div className="hidden items-center gap-8 md:flex">
@@ -43,7 +43,7 @@ export function Navbar() {
         </button>
       </nav>
       {open && (
-        <div className="border-t border-white/[.08] bg-[#0b0c16]/95 px-5 py-5 md:hidden">
+        <div className="border-t border-white/[.08] bg-[#111110]/95 px-5 py-5 md:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:px-3">
             {links.map((l) => <Link key={l.label} href={l.href} onClick={() => setOpen(false)} className="text-xs font-semibold uppercase tracking-[.16em] text-silver transition hover:text-ice">{l.label}</Link>)}
             <div className="flex flex-wrap gap-2 border-t border-white/[.08] pt-4"><Access /></div>
@@ -56,7 +56,7 @@ export function Navbar() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[.08] bg-[#080914]/45">
+    <footer className="border-t border-white/[.08] bg-[#111110]/65">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
         <Link href="/" className="flex items-center gap-3">
           <span className="brand-mark !h-8 !w-8 !rounded-[10px] text-[11px]">00</span>
@@ -66,7 +66,7 @@ export function Footer() {
           <Link href="/" className="transition hover:text-ice">Inicio</Link><Link href="/#servicios" className="transition hover:text-ice">Servicios</Link>
           <Link href="/reservar" className="transition hover:text-ice">Reservar</Link><Link href="/login" className="transition hover:text-ice">Ingresar</Link>
         </div>
-        <p className="text-[10px] uppercase tracking-[.12em] text-silver/40">© {new Date().getFullYear()} · Independent sound · Buenos Aires</p>
+        <p className="text-[10px] uppercase tracking-[.12em] text-silver/40">© {new Date().getFullYear()} · Estudio de sonido independiente · Buenos Aires</p>
       </div>
     </footer>
   );

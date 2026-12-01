@@ -9,6 +9,9 @@ import { api } from '@/lib/api';
 import { auth } from '@/lib/firebase';
 import { authError } from '@/lib/validation';
 
+const PENDING_KEY = 'doblecero-google-auth-pending';
+const NEXT_KEY = 'doblecero-google-auth-next';
+
 export function GoogleAuthButton() {
   const router = useRouter();
   const { reloadProfile } = useAuth();
@@ -16,39 +19,64 @@ export function GoogleAuthButton() {
   const [error, setError] = useState('');
   const redirectHandled = useRef(false);
 
+  const errorMessage = (err: unknown) => {
+    if (err && typeof err === 'object' && 'code' in err && typeof err.code === 'string') {
+      return authError(err.code);
+    }
+    return err instanceof Error ? err.message : authError('');
+  };
+
   const completeSignIn = async (user: User) => {
     await api('/api/profile', { method: 'POST' });
     await reloadProfile();
     const token = await user.getIdTokenResult(true);
-    const next = new URLSearchParams(window.location.search).get('next');
-    router.replace(token.claims.admin === true ? '/admin' : next && next.startsWith('/') && !next.startsWith('//') ? next : '/perfil');
+    const next = new URLSearchParams(window.location.search).get('next')
+      || window.sessionStorage.getItem(NEXT_KEY);
+    const destination = next && next.startsWith('/') && !next.startsWith('//') ? next : '/perfil';
+    window.sessionStorage.removeItem(NEXT_KEY);
+    window.sessionStorage.removeItem(PENDING_KEY);
+    router.replace(token.claims.admin === true ? '/admin' : destination);
   };
 
   useEffect(() => {
     if (redirectHandled.current) return;
     redirectHandled.current = true;
-    getRedirectResult(auth).then(async (result) => {
-      if (!result) return;
-      setBusy(true);
+    const finishRedirect = async () => {
+      const pending = window.sessionStorage.getItem(PENDING_KEY) === '1';
       try {
-        await completeSignIn(result.user);
-      } catch (err: any) {
-        setError(authError(err.code));
+        const result = await getRedirectResult(auth);
+        const user = result?.user || (pending ? auth.currentUser : null);
+        if (!user) {
+          if (pending) {
+            window.sessionStorage.removeItem(PENDING_KEY);
+            window.sessionStorage.removeItem(NEXT_KEY);
+            setError('Google volvió al sitio, pero no se pudo recuperar la sesión. Revisá la configuración del dominio autorizado e intentá otra vez.');
+          }
+          return;
+        }
+        setBusy(true);
+        await completeSignIn(user);
+      } catch (err: unknown) {
+        setError(errorMessage(err));
         setBusy(false);
       }
-    }).catch((err: any) => {
-      setError(authError(err.code));
-      setBusy(false);
-    });
+    };
+    void finishRedirect();
   }, []);
 
   const signIn = async () => {
     setError('');
     setBusy(true);
     try {
+      const next = new URLSearchParams(window.location.search).get('next');
+      if (next && next.startsWith('/') && !next.startsWith('//')) {
+        window.sessionStorage.setItem(NEXT_KEY, next);
+      }
+      window.sessionStorage.setItem(PENDING_KEY, '1');
       await signInWithRedirect(auth, new GoogleAuthProvider());
-    } catch (err: any) {
-      setError(authError(err.code));
+    } catch (err: unknown) {
+      window.sessionStorage.removeItem(PENDING_KEY);
+      setError(errorMessage(err));
       setBusy(false);
     }
   };

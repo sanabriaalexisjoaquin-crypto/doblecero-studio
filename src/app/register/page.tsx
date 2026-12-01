@@ -37,8 +37,12 @@ export default function Register() {
   if (ok) return <div className="mx-auto max-w-md px-4 py-20"><Alert kind="success">¡Registro exitoso! Te estamos llevando a tu perfil…</Alert></div>;
   return (
     <div className="mx-auto max-w-xl px-4 py-12">
-      <form onSubmit={submit} className="glass space-y-4 p-6" noValidate>
-        <h1 className="font-display text-xl font-bold tracking-widest pearl-text">CREAR CUENTA</h1>
+      <form onSubmit={submit} className="glass space-y-5 p-6 sm:p-8" noValidate>
+        <div>
+          <p className="eyebrow">Doblecero Studio</p>
+          <h1 className="mt-3 font-display text-3xl font-semibold tracking-[-.04em]">Creá tu cuenta</h1>
+          <p className="mt-2 text-sm leading-6 text-silver">Guardá tus datos y reservá sesiones desde la web.</p>
+        </div>
         {error && <Alert>{error}</Alert>}
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Nombre" error={errors.firstName}><input className="input" value={v.firstName} onChange={set('firstName')} autoComplete="given-name" /></Field>
@@ -54,9 +58,9 @@ export default function Register() {
           <Field label="Confirmar contraseña" error={errors.confirm}><input className="input" type="password" value={v.confirm} onChange={set('confirm')} autoComplete="new-password" /></Field>
         </div>
         <button className="btn-primary w-full" disabled={busy}>{busy && <Loader2 className="animate-spin" size={14} />} Registrarme</button>
-        <div className="flex items-center gap-3 text-xs text-silver/70"><span className="h-px flex-1 bg-white/10" />o también<span className="h-px flex-1 bg-white/10" /></div>
+        <div className="flex items-center gap-3 text-xs text-silver/70"><span className="h-px flex-1 bg-white/10" />o registrate con<span className="h-px flex-1 bg-white/10" /></div>
         <GoogleAuthButton />
-        <p className="text-center text-sm text-silver">¿Ya tenés cuenta? <Link href="/login" className="text-cyan hover:underline">Iniciá sesión</Link></p>
+        <p className="text-center text-sm text-silver">¿Ya tenés cuenta? <Link href="/login" className="text-cyan hover:underline">Iniciar sesión</Link></p>
       </form>
     </div>
   );

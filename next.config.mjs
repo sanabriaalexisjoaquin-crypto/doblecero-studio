@@ -1,2 +1,12 @@
 /** @type {import('next').NextConfig} */
-export default { reactStrictMode: true };
+const nextConfig = {
+  reactStrictMode: true,
+  async rewrites() {
+    return [{
+      source: '/__/auth/:path*',
+      destination: 'https://doblecero-d9188.firebaseapp.com/__/auth/:path*',
+    }];
+  },
+};
+
+export default nextConfig;

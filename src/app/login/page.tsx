@@ -22,20 +22,25 @@ export default function Login() {
       const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
       const tok = await cred.user.getIdTokenResult(true);
       const next = new URLSearchParams(window.location.search).get('next');
-      router.push(tok.claims.admin === true ? '/admin' : next && next.startsWith('/') ? next : '/perfil');
+      const destination = next && next.startsWith('/') && !next.startsWith('//') ? next : '/perfil';
+      router.replace(tok.claims.admin === true ? '/admin' : destination);
     } catch (err: any) { setError(authError(err.code)); setBusy(false); }
   };
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <form onSubmit={submit} className="glass space-y-4 p-6">
-        <h1 className="font-display text-xl font-bold tracking-widest pearl-text">INICIAR SESIÓN</h1>
+      <form onSubmit={submit} className="glass space-y-5 p-6 sm:p-8">
+        <div>
+          <p className="eyebrow">Tu cuenta</p>
+          <h1 className="mt-3 font-display text-3xl font-semibold tracking-[-.04em]">Iniciá sesión</h1>
+          <p className="mt-2 text-sm leading-6 text-silver">Accedé a tus datos y administrá tus reservas.</p>
+        </div>
         {error && <Alert>{error}</Alert>}
         <Field label="Correo electrónico"><input className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
         <Field label="Contraseña"><input className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
         <button className="btn-primary w-full" disabled={busy}>{busy && <Loader2 className="animate-spin" size={14} />} Ingresar</button>
-        <div className="flex items-center gap-3 text-xs text-silver/70"><span className="h-px flex-1 bg-white/10" />o también<span className="h-px flex-1 bg-white/10" /></div>
+        <div className="flex items-center gap-3 text-xs text-silver/70"><span className="h-px flex-1 bg-white/10" />o ingresá con<span className="h-px flex-1 bg-white/10" /></div>
         <GoogleAuthButton />
-        <p className="text-center text-sm text-silver">¿No tenés cuenta? <Link href="/register" className="text-cyan hover:underline">Registrate</Link></p>
+        <p className="text-center text-sm text-silver">¿Todavía no tenés cuenta? <Link href="/register" className="text-cyan hover:underline">Crear cuenta</Link></p>
       </form>
     </div>
   );

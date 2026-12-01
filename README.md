@@ -5,7 +5,8 @@ Next.js 14 (App Router) · React · TypeScript · Tailwind · Firebase Auth + Fi
 ## Instalación paso a paso
 1. **Dependencias:** `npm install`
 2. **Firebase:** creá un proyecto en https://console.firebase.google.com
-3. **Authentication:** Build > Authentication > Comenzar > habilitá **Correo electrónico/contraseña** y, en Proveedores, habilitá también **Google**. Agregá `localhost` y el dominio `.vercel.app` de producción en **Settings > Authorized domains**.
+3. **Authentication:** Build > Authentication > Comenzar > habilitá **Correo electrónico/contraseña** y, en Proveedores, habilitá también **Google**. Agregá `localhost` y el dominio de producción en **Settings > Authorized domains**.
+   - Para que Google funcione en navegadores que bloquean cookies de terceros, el sitio usa su propio dominio como `authDomain` y Next.js deriva `/__/auth/*` a Firebase. Para producción, agregá `doblecero-studio.vercel.app` en Firebase > Authentication > Settings > Authorized domains y `https://doblecero-studio.vercel.app/__/auth/handler` en el cliente OAuth de Google > Authorized redirect URIs. El URI de redirección no va en Authorized JavaScript origins.
 4. **Firestore:** Build > Firestore Database > Crear base de datos (modo producción, región cercana).
 5. **Variables de entorno:** `cp .env.example .env.local` y completá:
    - `NEXT_PUBLIC_FIREBASE_*`: Configuración del proyecto > Tus apps > agregar app Web.
