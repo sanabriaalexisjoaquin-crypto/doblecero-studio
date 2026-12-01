@@ -8,6 +8,7 @@ import { Loader2 } from 'lucide-react';
 import { auth, db } from '@/lib/firebase';
 import { RegisterValues, authError, validateRegister } from '@/lib/validation';
 import { Alert, Field } from '@/components/ui';
+import { GoogleAuthButton } from '@/components/GoogleAuthButton';
 
 const empty: RegisterValues = { firstName: '', lastName: '', email: '', phone: '', artistName: '', password: '', confirm: '' };
 
@@ -53,6 +54,8 @@ export default function Register() {
           <Field label="Confirmar contraseña" error={errors.confirm}><input className="input" type="password" value={v.confirm} onChange={set('confirm')} autoComplete="new-password" /></Field>
         </div>
         <button className="btn-primary w-full" disabled={busy}>{busy && <Loader2 className="animate-spin" size={14} />} Registrarme</button>
+        <div className="flex items-center gap-3 text-xs text-silver/70"><span className="h-px flex-1 bg-white/10" />o también<span className="h-px flex-1 bg-white/10" /></div>
+        <GoogleAuthButton />
         <p className="text-center text-sm text-silver">¿Ya tenés cuenta? <Link href="/login" className="text-cyan hover:underline">Iniciá sesión</Link></p>
       </form>
     </div>

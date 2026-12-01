@@ -6,6 +6,33 @@ export const GET = handle(async (req) => {
   return { profile: snapshot.exists ? snapshot.data() : null };
 });
 
+export const POST = handle(async (req) => {
+  const user = await getUser(req);
+  const profileRef = adminDb().doc(`users/${user.uid}`);
+  const profile = await adminDb().runTransaction(async (tx) => {
+    const snapshot = await tx.get(profileRef);
+    if (snapshot.exists) return snapshot.data();
+
+    const nameParts = typeof user.name === 'string' ? user.name.trim().split(/\s+/).filter(Boolean) : [];
+    const emailName = typeof user.email === 'string' ? user.email.split('@')[0] : '';
+    const firstName = nameParts.shift() || emailName || 'Usuario';
+    const lastName = nameParts.join(' ') || 'Pendiente';
+    const createdProfile = {
+      uid: user.uid,
+      firstName,
+      lastName,
+      email: user.email || '',
+      phone: '',
+      artistName: '',
+      role: user.admin === true ? 'admin' : 'client',
+      createdAt: new Date().toISOString(),
+    };
+    tx.create(profileRef, createdProfile);
+    return createdProfile;
+  });
+  return { profile };
+});
+
 export const PATCH = handle(async (req) => {
   const user = await getUser(req);
   const body = await readJson(req);

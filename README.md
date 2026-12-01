@@ -5,7 +5,7 @@ Next.js 14 (App Router) · React · TypeScript · Tailwind · Firebase Auth + Fi
 ## Instalación paso a paso
 1. **Dependencias:** `npm install`
 2. **Firebase:** creá un proyecto en https://console.firebase.google.com
-3. **Authentication:** Build > Authentication > Comenzar > habilitá **Correo electrónico/contraseña**.
+3. **Authentication:** Build > Authentication > Comenzar > habilitá **Correo electrónico/contraseña** y, en Proveedores, habilitá también **Google**. Agregá `localhost` y el dominio `.vercel.app` de producción en **Settings > Authorized domains**.
 4. **Firestore:** Build > Firestore Database > Crear base de datos (modo producción, región cercana).
 5. **Variables de entorno:** `cp .env.example .env.local` y completá:
    - `NEXT_PUBLIC_FIREBASE_*`: Configuración del proyecto > Tus apps > agregar app Web.
@@ -28,7 +28,7 @@ Next.js 14 (App Router) · React · TypeScript · Tailwind · Firebase Auth + Fi
 - Los servicios están en configuración centralizada (`SERVICES`), no en Firestore.
 
 ## Cómo probar
-1. Registrate → debe aparecer el usuario en Authentication y `users/{uid}` con `role: client`.
+1. Registrate con correo o Google → debe aparecer el usuario en Authentication y `users/{uid}` con `role: client`. Si usás Google, completá el teléfono desde Mi perfil antes de reservar.
 2. Reservá una sesión → aparece en Firestore (`bookings`) y en "Mi perfil".
 3. Con otra cuenta (otro navegador), intentá el mismo horario o uno que se superponga → debe rechazarlo.
 4. Entrá con el admin → bloqueá un horario → desde la cuenta cliente ese horario ya no aparece.

@@ -7,6 +7,7 @@ import { Loader2 } from 'lucide-react';
 import { auth } from '@/lib/firebase';
 import { authError } from '@/lib/validation';
 import { Alert, Field } from '@/components/ui';
+import { GoogleAuthButton } from '@/components/GoogleAuthButton';
 
 export default function Login() {
   const router = useRouter();
@@ -32,6 +33,8 @@ export default function Login() {
         <Field label="Correo electrónico"><input className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
         <Field label="Contraseña"><input className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
         <button className="btn-primary w-full" disabled={busy}>{busy && <Loader2 className="animate-spin" size={14} />} Ingresar</button>
+        <div className="flex items-center gap-3 text-xs text-silver/70"><span className="h-px flex-1 bg-white/10" />o también<span className="h-px flex-1 bg-white/10" /></div>
+        <GoogleAuthButton />
         <p className="text-center text-sm text-silver">¿No tenés cuenta? <Link href="/register" className="text-cyan hover:underline">Registrate</Link></p>
       </form>
     </div>

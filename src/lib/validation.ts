@@ -22,8 +22,10 @@ export function authError(code: string) {
     'auth/network-request-failed': 'Error de conexión. Revisá tu internet.',
     'auth/weak-password': 'La contraseña es demasiado débil.',
     'auth/invalid-email': 'Correo electrónico inválido.',
-    'auth/operation-not-allowed': 'El inicio con correo y contraseña está desactivado. Habilitalo en Firebase Authentication.',
-    'auth/unauthorized-domain': 'Este dominio no está autorizado en Firebase Authentication. Agregá localhost en Dominios autorizados.',
+    'auth/operation-not-allowed': 'Este método de inicio de sesión está desactivado. Habilitalo en Firebase Authentication.',
+    'auth/popup-closed-by-user': 'Se cerró la ventana de Google antes de completar el inicio de sesión.',
+    'auth/popup-blocked': 'El navegador bloqueó la ventana de Google. Permití las ventanas emergentes e intentá de nuevo.',
+    'auth/unauthorized-domain': 'Este dominio no está autorizado en Firebase Authentication. Agregalo en Dominios autorizados.',
     'auth/invalid-api-key': 'La configuración de Firebase no es válida. Revisá la app web seleccionada en Firebase.',
     'auth/configuration-not-found': 'Firebase Authentication no está configurado para este proyecto.',
   };
