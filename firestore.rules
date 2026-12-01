@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Perfiles: el rol NUNCA lo puede elegir el cliente.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'client'
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.keys().hasOnly(['uid','firstName','lastName','email','phone','artistName','role','createdAt'])
+        && request.resource.data.firstName is string && request.resource.data.firstName.size() > 0
+        && request.resource.data.lastName is string && request.resource.data.lastName.size() > 0;
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['firstName','lastName','phone','artistName']);
+      allow delete: if false;
+    }
+
+    // Reservas: lectura propia o admin. TODA escritura pasa por el servidor
+    // (transacción + validación de horarios), por eso no hay escritura desde el navegador.
+    match /bookings/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /services/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /blockedSlots/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Documento auxiliar de bloqueo transaccional por día (solo servidor)
+    match /days/{d} { allow read, write: if false; }
+  }
+}
