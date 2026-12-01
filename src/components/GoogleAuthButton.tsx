@@ -27,9 +27,9 @@ export function GoogleAuthButton() {
   };
 
   const completeSignIn = async (user: User) => {
-    await api('/api/profile', { method: 'POST' });
-    await reloadProfile();
     const token = await user.getIdTokenResult(true);
+    await api('/api/profile', { method: 'POST', user });
+    await reloadProfile(user);
     const next = new URLSearchParams(window.location.search).get('next')
       || window.sessionStorage.getItem(NEXT_KEY);
     const destination = next && next.startsWith('/') && !next.startsWith('//') ? next : '/perfil';

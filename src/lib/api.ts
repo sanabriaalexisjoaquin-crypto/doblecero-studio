@@ -1,7 +1,8 @@
 import { auth } from './firebase';
+import type { User } from 'firebase/auth';
 
-export async function api<T = any>(path: string, opts: { method?: string; body?: any } = {}): Promise<T> {
-  const u = auth.currentUser;
+export async function api<T = any>(path: string, opts: { method?: string; body?: any; user?: User | null } = {}): Promise<T> {
+  const u = opts.user === undefined ? auth.currentUser : opts.user;
   const token = u ? await u.getIdToken() : null;
   const r = await fetch(path, {
     method: opts.method || 'GET',

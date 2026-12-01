@@ -34,7 +34,12 @@ export async function getUser(req: Request) {
   const h = req.headers.get('authorization');
   if (!h?.startsWith('Bearer ')) throw new HttpError(401, 'Tenés que iniciar sesión.');
   try { return await adminAuth().verifyIdToken(h.slice(7)); }
-  catch { throw new HttpError(401, 'Tu sesión venció. Volvé a iniciar sesión.'); }
+  catch (err) {
+    const code = err && typeof err === 'object' && 'code' in err ? String(err.code) : 'unknown';
+    console.error('Firebase ID token verification failed:', code);
+    if (code === 'auth/id-token-expired') throw new HttpError(401, 'Tu sesión venció. Volvé a iniciar sesión.');
+    throw new HttpError(401, `No se pudo validar tu sesión (${code}). Volvé a iniciar sesión.`);
+  }
 }
 /** El rol se verifica con Custom Claims firmadas por Firebase, nunca con datos del navegador. */
 export async function requireAdmin(req: Request) {
