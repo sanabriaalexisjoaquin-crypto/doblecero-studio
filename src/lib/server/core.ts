@@ -33,12 +33,17 @@ export function handle(fn: (req: Request, ctx: any) => Promise<any>) {
 export async function getUser(req: Request) {
   const h = req.headers.get('authorization');
   if (!h?.startsWith('Bearer ')) throw new HttpError(401, 'Tenés que iniciar sesión.');
-  try { return await adminAuth().verifyIdToken(h.slice(7)); }
+  const firebaseAuth = adminAuth();
+  try { return await firebaseAuth.verifyIdToken(h.slice(7)); }
   catch (err) {
-    const code = err && typeof err === 'object' && 'code' in err ? String(err.code) : 'unknown';
+    const code = err && typeof err === 'object' && 'code' in err && typeof err.code === 'string'
+      ? err.code
+      : null;
+    if (!code) throw err;
     console.error('Firebase ID token verification failed:', code);
     if (code === 'auth/id-token-expired')
       throw new HttpError(401, 'Tu sesión venció. Volvé a iniciar sesión.', { firebaseCode: code });
+    if (!code.startsWith('auth/')) throw err;
     throw new HttpError(401, `No se pudo validar tu sesión (${code}). Volvé a iniciar sesión.`);
   }
 }
