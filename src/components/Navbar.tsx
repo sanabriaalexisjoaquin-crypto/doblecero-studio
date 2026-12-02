@@ -30,10 +30,6 @@ export function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3.5 sm:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
           <Image src="/doblecero-logo.png" alt="Doblecero Studio" width={420} height={100} priority className="h-10 w-auto max-w-[min(55vw,260px)] object-contain" />
-          <span className="leading-tight">
-            <span className="block font-display text-[13px] font-black tracking-[.17em] text-ice">DOBLECERO</span>
-            <span className="mt-1 block text-[8px] font-semibold uppercase tracking-[.24em] text-silver/50">Estudio de grabación · BA</span>
-          </span>
         </Link>
         <div className="hidden items-center gap-8 md:flex">
           {links.map((l) => <Link key={l.label} href={l.href} className="text-[11px] font-semibold uppercase tracking-[.15em] text-silver/70 transition hover:text-ice">{l.label}</Link>)}
@@ -61,7 +57,6 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
         <Link href="/" className="flex items-center gap-3">
           <Image src="/doblecero-logo.png" alt="Doblecero Studio" width={420} height={100} className="h-8 w-auto max-w-[min(55vw,260px)] object-contain" />
-          <span className="font-display text-xs font-bold uppercase tracking-[.17em] text-ice">Doblecero Studio</span>
         </Link>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-[11px] font-medium uppercase tracking-[.12em] text-silver/65">
           <Link href="/" className="transition hover:text-ice">Inicio</Link><Link href="/#servicios" className="transition hover:text-ice">Servicios</Link>
