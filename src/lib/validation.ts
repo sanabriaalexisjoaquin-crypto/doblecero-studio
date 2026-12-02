@@ -23,11 +23,13 @@ export function authError(code: string) {
     'auth/weak-password': 'La contraseña es demasiado débil.',
     'auth/invalid-email': 'Correo electrónico inválido.',
     'auth/operation-not-allowed': 'Este método de inicio de sesión está desactivado. Habilitalo en Firebase Authentication.',
-    'auth/popup-closed-by-user': 'Se cerró la ventana de Google antes de completar el inicio de sesión.',
-    'auth/popup-blocked': 'El navegador bloqueó la ventana de Google. Permití las ventanas emergentes para localhost e intentá de nuevo.',
     'auth/unauthorized-domain': 'Este dominio no está autorizado en Firebase Authentication. Agregalo en Dominios autorizados.',
     'auth/invalid-api-key': 'La configuración de Firebase no es válida. Revisá la app web seleccionada en Firebase.',
     'auth/configuration-not-found': 'Firebase Authentication no está configurado para este proyecto.',
+    'auth/popup-blocked': 'El navegador bloqueó la ventana de Google. Permití las ventanas emergentes y volvé a intentar.',
+    'auth/popup-closed-by-user': 'Se cerró la ventana de Google antes de terminar el acceso.',
+    'auth/cancelled-popup-request': 'Ya hay un acceso a Google abierto. Cerralo y volvé a intentar.',
+    'auth/account-exists-with-different-credential': 'Ya existe una cuenta con ese correo. Iniciá sesión con el método que usaste al registrarte.',
   };
   return m[code] || (code ? `No se pudo autenticar (${code}). Revisá la configuración de Firebase.` : 'Ocurrió un error. Intentá nuevamente.');
 }

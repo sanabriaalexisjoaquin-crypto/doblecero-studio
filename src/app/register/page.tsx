@@ -58,8 +58,13 @@ export default function Register() {
           <Field label="Confirmar contraseña" error={errors.confirm}><input className="input" type="password" value={v.confirm} onChange={set('confirm')} autoComplete="new-password" /></Field>
         </div>
         <button className="btn-primary w-full" disabled={busy}>{busy && <Loader2 className="animate-spin" size={14} />} Registrarme</button>
-        <div className="flex items-center gap-3 text-xs text-silver/70"><span className="h-px flex-1 bg-white/10" />o registrate con<span className="h-px flex-1 bg-white/10" /></div>
+        <div className="flex items-center gap-3 text-xs text-silver/60">
+          <span className="h-px flex-1 bg-white/10" />
+          <span>o también</span>
+          <span className="h-px flex-1 bg-white/10" />
+        </div>
         <GoogleAuthButton />
+        <p className="text-center text-xs text-silver">Después de ingresar, completá tu teléfono en el perfil para poder reservar.</p>
         <p className="text-center text-sm text-silver">¿Ya tenés cuenta? <Link href="/login" className="text-cyan hover:underline">Iniciar sesión</Link></p>
       </form>
     </div>
