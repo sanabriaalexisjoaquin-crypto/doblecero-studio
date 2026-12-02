@@ -24,6 +24,7 @@ export function authError(code: string) {
     'auth/invalid-email': 'Correo electrónico inválido.',
     'auth/operation-not-allowed': 'Este método de inicio de sesión está desactivado. Habilitalo en Firebase Authentication.',
     'auth/popup-closed-by-user': 'Se cerró la ventana de Google antes de completar el inicio de sesión.',
+    'auth/popup-blocked': 'El navegador bloqueó la ventana de Google. Permití las ventanas emergentes para localhost e intentá de nuevo.',
     'auth/unauthorized-domain': 'Este dominio no está autorizado en Firebase Authentication. Agregalo en Dominios autorizados.',
     'auth/invalid-api-key': 'La configuración de Firebase no es válida. Revisá la app web seleccionada en Firebase.',
     'auth/configuration-not-found': 'Firebase Authentication no está configurado para este proyecto.',

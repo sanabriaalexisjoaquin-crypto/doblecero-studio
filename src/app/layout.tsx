@@ -6,6 +6,7 @@ import { Navbar, Footer } from '@/components/Navbar';
 export const metadata: Metadata = {
   title: 'DOBLECERO STUDIO — Grabación, mezcla y master',
   description: 'Estudio independiente en Buenos Aires. Grabación, mezcla y masterización con reservas online.',
+  icons: { icon: '/logo.svg' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

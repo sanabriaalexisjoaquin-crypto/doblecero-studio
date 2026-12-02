@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LogOut, Menu, ShieldCheck, User, X } from 'lucide-react';
@@ -28,7 +29,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-white/[.08] bg-[#111110]/90 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3.5 sm:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="brand-mark">00</span>
+          <Image src="/logo.svg" alt="" aria-hidden="true" width={40} height={40} priority className="h-10 w-10 shrink-0" />
           <span className="leading-tight">
             <span className="block font-display text-[13px] font-black tracking-[.17em] text-ice">DOBLECERO</span>
             <span className="mt-1 block text-[8px] font-semibold uppercase tracking-[.24em] text-silver/50">Estudio de grabación · BA</span>
@@ -59,7 +60,7 @@ export function Footer() {
     <footer className="border-t border-white/[.08] bg-[#111110]/65">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
         <Link href="/" className="flex items-center gap-3">
-          <span className="brand-mark !h-8 !w-8 !rounded-[10px] text-[11px]">00</span>
+          <Image src="/logo.svg" alt="" aria-hidden="true" width={32} height={32} className="h-8 w-8 shrink-0" />
           <span className="font-display text-xs font-bold uppercase tracking-[.17em] text-ice">Doblecero Studio</span>
         </Link>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-[11px] font-medium uppercase tracking-[.12em] text-silver/65">

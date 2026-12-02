@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { GoogleAuthProvider, getRedirectResult, signInWithRedirect, User } from 'firebase/auth';
+import { GoogleAuthProvider, getRedirectResult, signInWithPopup, signInWithRedirect, User } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '@/components/AuthProvider';
 import { Alert } from '@/components/ui';
@@ -44,6 +44,7 @@ export function GoogleAuthButton() {
     const finishRedirect = async () => {
       const pending = window.sessionStorage.getItem(PENDING_KEY) === '1';
       try {
+        await auth.authStateReady();
         const result = await getRedirectResult(auth);
         const user = result?.user || (pending ? auth.currentUser : null);
         if (!user) {
@@ -72,8 +73,15 @@ export function GoogleAuthButton() {
       if (next && next.startsWith('/') && !next.startsWith('//')) {
         window.sessionStorage.setItem(NEXT_KEY, next);
       }
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        const result = await signInWithPopup(auth, provider);
+        await completeSignIn(result.user);
+        return;
+      }
       window.sessionStorage.setItem(PENDING_KEY, '1');
-      await signInWithRedirect(auth, new GoogleAuthProvider());
+      await signInWithRedirect(auth, provider);
     } catch (err: unknown) {
       window.sessionStorage.removeItem(PENDING_KEY);
       setError(errorMessage(err));
